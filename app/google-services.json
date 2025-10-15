@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "928566539919",
+    "project_id": "onlineplatform-c0750",
+    "storage_bucket": "onlineplatform-c0750.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:928566539919:android:854d111ecb6560cf18a2fa",
+        "android_client_info": {
+          "package_name": "com.example.onlineplatform"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0PuNQJgse-0ZT5lbh2f_c-OCfRYkevss"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
