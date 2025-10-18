@@ -48,9 +48,57 @@
                     android:layout_width="50dp"
                     android:layout_height="50dp"
                     android:padding="12dp"
-                    android:background="@drawable/brown_full_corner_b"
+                    android:background="@drawable/brown_full_corner_bg"
                     app:srcCompat="@drawable/bell_icon" />
             </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginVertical="16dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/editTextText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:ems="10"
+                    android:background="@drawable/white_full_corner_bg"
+                    android:drawableStart="@drawable/search_icon"
+                    android:drawablePadding="8dp"
+                    android:padding="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:inputType="text"
+                    android:hint="@string/search_anything"/>
+
+                <ImageView
+                    android:id="@+id/imageView2"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/brown_full_corner_bg"
+                    android:padding="12dp"
+                    app:srcCompat="@drawable/settings" />
+            </LinearLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/imageView3"
+                    android:layout_width="0dp"
+                    android:layout_height="170dp"
+                    android:layout_marginHorizontal="16dp"
+                    android:scaleType="fitXY"
+                    app:shapeAppearanceOverlay="@style/CircleCornerImageView"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:srcCompat="@tools:sample/backgrounds/scenic" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
