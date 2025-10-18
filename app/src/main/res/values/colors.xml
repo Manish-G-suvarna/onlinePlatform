@@ -9,5 +9,7 @@
     <color name="off_white">#FFF5F5F5</color>
     <color name="warm_gray">#FFB0B0B0</color>
     <color name="royal_blue">#FF4169E1</color>
+    <color name="darkBrown">#220c01</color>
+    <color name="brown">#7e4616</color>
 
 </resources>

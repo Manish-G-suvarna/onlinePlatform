@@ -3,4 +3,10 @@
     <string name="choice_your_nfavorite_cofee">Choice your\nFavorite Cofee</string>
     <string name="get_started">Get Started</string>
     <string name="search_anything">Search Anything......</string>
+    <string name="popular_cofees">Popular cofees</string>
+    <string name="cart">Cart</string>
+    <string name="explorer">Explorer</string>
+    <string name="wishlist">Wishlist</string>
+    <string name="my_order">My order</string>
+    <string name="profile">Profile</string>
 </resources>
