@@ -8,36 +8,40 @@ import com.bumptech.glide.Glide
 import com.example.onlineplatform.Domain.ItemsModel
 import com.example.onlineplatform.databinding.ViewholderPopularBinding
 
+class PopularAdapter(val items: MutableList<ItemsModel>) :
+    RecyclerView.Adapter<PopularAdapter.ViewHolder>() {
 
-class PopularAdapter(val items: MutableList<ItemsModel>):
-RecyclerView.Adapter<PopularAdapter.ViewHolder>(){
+    private lateinit var context: Context
 
-    lateinit var context: Context
-    class ViewHolder(val binding: ViewholderPopularBinding):
+    inner class ViewHolder(val binding: ViewholderPopularBinding) :
         RecyclerView.ViewHolder(binding.root)
-
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
-    ): PopularAdapter.ViewHolder {
-        context=parent.context
-        val binding=ViewholderPopularBinding.inflate(LayoutInflater.from(context),parent,false)
+    ): ViewHolder {
+        context = parent.context
+        val binding =
+            ViewholderPopularBinding.inflate(LayoutInflater.from(context), parent, false)
         return ViewHolder(binding)
     }
 
-    override fun onBindViewHolder(holder: PopularAdapter.ViewHolder, position: Int) {
-        holder.binding.titleTxt.text=items[position].title
-        holder.binding.priceTxt.text="₹"+items[position].price.toString()
-        holder.binding.subtitleTxt.text=items[position].extra.toString()
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val item = items[position]
+        holder.binding.titleTxt.text = item.title
+        holder.binding.priceTxt.text = "₹${item.price}"
+        holder.binding.subtitleTxt.text = item.extra
 
-        Glide.with(context)
-            .load(items[position].picUrl[0])
-            .into(holder.binding.pic)
+        if (item.picUrl.isNotEmpty()) {
+            Glide.with(context)
+                .load(item.picUrl[0])
+                .into(holder.binding.pic)
+        }
+
         holder.itemView.setOnClickListener {
-
+            // Handle item click
         }
     }
 
-    override fun getItemCount(): Int =items.size
+    override fun getItemCount(): Int = items.size
 }

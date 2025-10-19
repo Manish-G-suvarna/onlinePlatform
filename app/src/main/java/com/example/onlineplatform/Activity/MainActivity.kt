@@ -1,6 +1,7 @@
 package com.example.onlineplatform.Activity
 
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -13,7 +14,6 @@ import com.example.onlineplatform.Adapter.PopularAdapter
 import com.example.onlineplatform.R
 import com.example.onlineplatform.ViewModel.MainViewModel
 import com.example.onlineplatform.databinding.ActivityMainBinding
-import com.google.firebase.database.core.view.View
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -31,39 +31,38 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun initPopular() {
-        binding.progressBarPopular.visibility= android.view.View.VISIBLE
-        viewModel.loadPopular().observeForever {
+        binding.progressBarPopular.visibility= View.VISIBLE
+        viewModel.loadPopular().observe(this) {
             binding.recyclerViewPopular.layoutManager= GridLayoutManager(this,2)
             binding.recyclerViewPopular.adapter= PopularAdapter(it)
-            binding.progressBarPopular.visibility= android.view.View.GONE
+            binding.progressBarPopular.visibility= View.GONE
         }
         viewModel.loadPopular()
     }
 
     private fun initCategory() {
-        binding.progressBarCategory.visibility= android.view.View.VISIBLE
-        viewModel.loadCategory().observeForever{
+        binding.progressBarCategory.visibility= View.VISIBLE
+        viewModel.loadCategory().observe(this){
             binding.categoryView.layoutManager= LinearLayoutManager(
                 this@MainActivity,
                 LinearLayoutManager.HORIZONTAL,
                 false
             )
             binding.categoryView.adapter= CategoryAdapter(it)
-            binding.progressBarCategory.visibility= android.view.View.GONE
+            binding.progressBarCategory.visibility= View.GONE
         }
         viewModel.loadCategory()
     }
 
     private fun initBanner() {
-            binding.progressBarBanner.visibility= android.view.View.VISIBLE
-            viewModel.loadBanner().observeForever{
+            binding.progressBarBanner.visibility= View.VISIBLE
+            viewModel.loadBanner().observe(this){
                 Glide.with(this@MainActivity)
                     .load(it[0].url)
                     .into(binding.banner)
-                binding.progressBarBanner.visibility= android.view.View.GONE
+                binding.progressBarBanner.visibility= View.GONE
             }
             viewModel.loadBanner()
-
     }
 
 }

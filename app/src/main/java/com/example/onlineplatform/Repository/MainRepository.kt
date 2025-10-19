@@ -54,7 +54,7 @@ class MainRepository {
     }
     fun loadPopular(): LiveData<MutableList<ItemsModel>>{
         val listData= MutableLiveData<MutableList<ItemsModel>>()
-        val ref=firebaseDatabase.getReference("Category")
+        val ref=firebaseDatabase.getReference("Popular")
         ref.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 val list= mutableListOf<ItemsModel>()
