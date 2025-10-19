@@ -5,9 +5,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.example.onlineplatform.Adapter.CategoryAdapter
+import com.example.onlineplatform.Adapter.PopularAdapter
 import com.example.onlineplatform.R
 import com.example.onlineplatform.ViewModel.MainViewModel
 import com.example.onlineplatform.databinding.ActivityMainBinding
@@ -25,6 +27,17 @@ class MainActivity : AppCompatActivity() {
 
         initBanner()
         initCategory()
+        initPopular()
+    }
+
+    private fun initPopular() {
+        binding.progressBarPopular.visibility= android.view.View.VISIBLE
+        viewModel.loadPopular().observeForever {
+            binding.recyclerViewPopular.layoutManager= GridLayoutManager(this,2)
+            binding.recyclerViewPopular.adapter= PopularAdapter(it)
+            binding.progressBarPopular.visibility= android.view.View.GONE
+        }
+        viewModel.loadPopular()
     }
 
     private fun initCategory() {
