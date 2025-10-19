@@ -1,6 +1,7 @@
 package com.example.onlineplatform.Adapter
 
 import android.content.Context
+import android.content.Intent
 
 import android.os.Looper
 import android.view.ViewGroup
@@ -9,6 +10,8 @@ import com.example.onlineplatform.Domain.CategoryModel
 import com.example.onlineplatform.databinding.ViewholderCategoryBinding
 import android.os.Handler
 import android.view.LayoutInflater
+import androidx.core.content.ContextCompat
+import com.example.onlineplatform.Activity.ItemsListActivity
 import com.example.onlineplatform.R
 
 class CategoryAdapter(val items: MutableList<CategoryModel>):
@@ -31,8 +34,8 @@ RecyclerView.Adapter<CategoryAdapter.Viewholder>(){
     }
 
     override fun onBindViewHolder(holder: CategoryAdapter.Viewholder, position: Int) {
-        val items = items[position]
-        holder.binding.titleCat.text = items.title
+        val item = items[position]
+        holder.binding.titleCat.text = item.title
         holder.binding.root.setOnClickListener {
             lastSelectedPosition = selectedPosition
             selectedPosition = position
@@ -40,7 +43,11 @@ RecyclerView.Adapter<CategoryAdapter.Viewholder>(){
             notifyItemChanged(selectedPosition)
 
             Handler(Looper.getMainLooper()).postDelayed({
-
+            val intent = Intent(context, ItemsListActivity::class.java).apply {
+                putExtra("id",item.id.toString())
+                putExtra("title",item.title)
+            }
+                ContextCompat.startActivity(context, intent, null)
             }, 500)
         }
         if (selectedPosition == position) {

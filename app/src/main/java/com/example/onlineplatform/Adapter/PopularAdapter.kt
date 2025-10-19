@@ -1,10 +1,12 @@
 package com.example.onlineplatform.Adapter
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.onlineplatform.Activity.DetailActivity
 import com.example.onlineplatform.Domain.ItemsModel
 import com.example.onlineplatform.databinding.ViewholderPopularBinding
 
@@ -39,7 +41,9 @@ class PopularAdapter(val items: MutableList<ItemsModel>) :
         }
 
         holder.itemView.setOnClickListener {
-            // Handle item click
+            val intent= Intent(context, DetailActivity::class.java)
+            intent.putExtra("object",items[position])
+            context.startActivity(intent)
         }
     }
 
