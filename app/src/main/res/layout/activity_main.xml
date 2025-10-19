@@ -28,10 +28,9 @@
 
                 <ImageView
                     android:id="@+id/imageView4"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-
-                    app:srcCompat="@drawable/profile" />
+                    android:layout_width="50dp"
+                    android:layout_height="match_parent"
+                    app:srcCompat="@drawable/img" />
 
                 <TextView
                     android:id="@+id/textView3"
@@ -247,6 +246,7 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/cartBtn"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="0.2"
@@ -332,7 +332,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/profile"
-        android.layout_marginTop="3dp"
+        android:layout_marginTop="3dp"
         android:textAlignment="center"
         android:textColor="@color/jet_black"/>
 </LinearLayout>
